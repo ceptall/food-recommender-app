@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap');
+
+body {
+    font-family: 'Nanum Gothic', sans-serif;
+    background-color: #f8f9fa;
+}
+
+#question-area {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.question {
+    margin-bottom: 20px;
+}
+
+.question p {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.options button {
+    margin: 5px;
+}
+
+#result-area {
+    text-align: left;
+}
+
+#result-area .list-group-item h5 {
+    font-weight: bold;
+}
+
+#result-area .list-group-item small {
+    color: #6c757d;
+}
