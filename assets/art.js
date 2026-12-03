@@ -251,7 +251,7 @@
     return g;
   }
 
-  function foodArt(kind, p) {
+  function foodArt(kind, p, crop) {
     p = Object.assign(
       {
         bg1: "#ffeacb",
@@ -269,7 +269,7 @@
     );
     const id = nid();
     p.id = id;
-    return `<svg viewBox="0 12 300 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+    return `<svg viewBox="${crop ? "24 54 252 252" : "0 12 300 288"}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
 <defs>
   <linearGradient id="bg${id}" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="${p.bg1}"/><stop offset=".55" stop-color="${p.bg2}"/><stop offset="1" stop-color="${p.bg3}"/>

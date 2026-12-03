@@ -11,6 +11,7 @@
 
   /* ---------- art ---------- */
   const artOf = (m) => FoodArt.foodArt(m.kind, m.art);
+  const artCrop = (m) => FoodArt.foodArt(m.kind, m.art, true);
 
   /* ---------- share ---------- */
   function toast(msg) {
@@ -76,7 +77,7 @@
   function renderHero() {
     const picks = [MENUS.find((m) => m.id === "malatang"), MENUS.find((m) => m.id === "salmon-sushi"), MENUS.find((m) => m.id === "cream-pasta")];
     $("#hero-stage").innerHTML = picks
-      .map((m, i) => `<div class="hc ${["a", "b", "c"][i]}">${artOf(m)}</div>`)
+      .map((m, i) => `<div class="hc ${["a", "b", "c"][i]}">${artCrop(m)}</div>`)
       .join("");
   }
   function renderStrip() {
