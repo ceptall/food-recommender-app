@@ -32,7 +32,7 @@
 
   function bowl(p) {
     return `
-      <ellipse cx="150" cy="238" rx="104" ry="17" fill="${shade(p.bowl, -0.35)}" opacity=".14"/>
+      <ellipse cx="150" cy="238" rx="96" ry="14" fill="${shade(p.bowl, -0.45)}" opacity=".10"/>
       <ellipse cx="150" cy="166" rx="106" ry="30" fill="${shade(p.bowl, -0.16)}"/>
       <ellipse cx="150" cy="164" rx="100" ry="26" fill="${p.liquid}"/>
       <path d="M44 164c2 58 46 96 106 96s104-38 106-96z" fill="${p.bowl}"/>
@@ -42,8 +42,8 @@
 
   function plate(p) {
     return `
-      <ellipse cx="150" cy="238" rx="112" ry="18" fill="${shade(p.bowl, -0.4)}" opacity=".12"/>
-      <ellipse cx="150" cy="196" rx="112" ry="58" fill="${p.bowl}"/>
+      <ellipse cx="150" cy="238" rx="100" ry="15" fill="${shade(p.bowl, -0.5)}" opacity=".10"/>
+      <ellipse cx="150" cy="196" rx="112" ry="58" fill="${p.bowl}" stroke="${shade(p.bowl, -0.14)}" stroke-width="3"/>
       <ellipse cx="150" cy="193" rx="104" ry="52" fill="${shade(p.bowl, 0.35)}"/>
       <ellipse cx="150" cy="191" rx="88" ry="42" fill="${shade(p.bowl, 0.16)}"/>`;
   }
@@ -218,7 +218,7 @@
       /* ---------------- 피자 ---------------- */
       case "pizza": {
         g = `
-          <ellipse cx="150" cy="242" rx="104" ry="16" fill="#000" opacity=".1"/>
+          <ellipse cx="150" cy="242" rx="92" ry="13" fill="#000" opacity=".08"/>
           <circle cx="150" cy="180" r="96" fill="${p.bowl}"/>
           <circle cx="150" cy="180" r="82" fill="${p.accent}"/>`;
         g += `<g fill="${p.main}">
@@ -233,7 +233,7 @@
       /* ---------------- 버거 ---------------- */
       case "burger": {
         g = `
-          <ellipse cx="150" cy="246" rx="96" ry="16" fill="#000" opacity=".1"/>
+          <ellipse cx="150" cy="246" rx="86" ry="13" fill="#000" opacity=".08"/>
           <path d="M84 236c0-12 30-20 66-20s66 8 66 20-30 16-66 16-66-4-66-16z" fill="${p.bowl}"/>
           <rect x="88" y="206" width="124" height="22" rx="11" fill="${p.accent}"/>
           <path d="M86 200c8-8 16 6 24-2s16 6 24-2 16 6 24-2 16 6 24-2 16 6 14 8l-4 10H90z" fill="${p.garnish}"/>
@@ -253,9 +253,9 @@
   function foodArt(kind, p) {
     p = Object.assign(
       {
-        bg1: "#fff3dd",
-        bg2: "#fffaf1",
-        bg3: "#ffe4c2",
+        bg1: "#ffeacb",
+        bg2: "#fff7e8",
+        bg3: "#ffd9ae",
         bowl: "#e9e2d6",
         liquid: "#f6e3c8",
         main: "#c9803f",
@@ -268,7 +268,7 @@
     );
     const id = nid();
     p.id = id;
-    return `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+    return `<svg viewBox="0 12 300 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
 <defs>
   <linearGradient id="bg${id}" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="${p.bg1}"/><stop offset=".55" stop-color="${p.bg2}"/><stop offset="1" stop-color="${p.bg3}"/>
