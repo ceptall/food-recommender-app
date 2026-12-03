@@ -70,13 +70,14 @@
         g = bowl(p);
         g += `<g>${steam(122, 104, 22, "#fff", 0.7)}${steam(174, 98, 24, "#fff", 0.55)}</g>`;
         // 면발
-        g += `<g stroke="${p.main}" stroke-width="7" stroke-linecap="round" fill="none">
-          <path d="M78 156c16-12 30 6 46-4s28 8 44-2 26 6 42-2"/>
-          <path d="M84 170c16-12 30 6 46-4s28 8 44-2 24 6 38-2"/>
-          <path d="M96 146c14-10 26 4 40-4s26 6 40-2"/>
-        </g>`;
+        const strands = `<path d="M78 158c16-13 30 6 46-4s28 8 44-2 26 6 42-2"/>
+          <path d="M84 173c16-13 30 6 46-4s28 8 44-2 24 6 38-2"/>
+          <path d="M96 146c14-11 26 4 40-4s26 6 40-2"/>`;
+        g += `<g stroke="${shade(p.liquid, -0.28)}" stroke-width="10" stroke-linecap="round" fill="none" opacity=".55">${strands}</g>`;
+        g += `<g stroke="${p.main}" stroke-width="6" stroke-linecap="round" fill="none">${strands}</g>`;
         g += `<g fill="${p.accent}"><ellipse cx="120" cy="150" rx="16" ry="9" transform="rotate(-10 120 150)"/><ellipse cx="176" cy="160" rx="17" ry="9" transform="rotate(10 176 160)"/></g>`;
         g += `<g fill="${p.garnish}"><circle cx="150" cy="140" r="7"/><path d="M204 148c9-5 18-4 22 3-8 4-16 4-22-3z"/></g>`;
+        g += `<g><ellipse cx="118" cy="168" rx="17" ry="12" fill="#fffdf4"/><circle cx="118" cy="168" r="6.5" fill="#f2b53f"/></g>`;
         break;
 
       /* ---------------- 밥 ---------------- */
