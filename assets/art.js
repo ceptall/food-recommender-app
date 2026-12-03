@@ -209,9 +209,10 @@
         g += `<g>${[0, 1, 2]
           .map(
             (i) => `<g transform="rotate(${-16 + i * 14} ${96 + i * 45} ${180 + i * 4})">
-              <rect x="${62 + i * 47}" y="${160 + i * 4}" width="66" height="30" rx="13" fill="${p.main}"/>
-              <path d="M${68 + i * 47} ${172 + i * 4}h54" stroke="${shade(p.main, 0.5)}" stroke-width="5" opacity=".9"/>
-              <path d="M${68 + i * 47} ${181 + i * 4}h54" stroke="${shade(p.main, -0.25)}" stroke-width="3" opacity=".55"/>
+              <rect x="${58 + i * 48}" y="${162 + i * 4}" width="74" height="22" rx="7" fill="${p.main}"/>
+              <path d="M${64 + i * 48} ${168 + i * 4}h62" stroke="${shade(p.main, 0.55)}" stroke-width="4" opacity=".95"/>
+              <path d="M${64 + i * 48} ${176 + i * 4}h62" stroke="${shade(p.main, 0.4)}" stroke-width="3.5" opacity=".9"/>
+              <path d="M${64 + i * 48} ${183 + i * 4}h62" stroke="${shade(p.main, -0.3)}" stroke-width="2.5" opacity=".5"/>
             </g>`
           )
           .join("")}</g>`;
