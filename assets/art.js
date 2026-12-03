@@ -132,7 +132,10 @@
           )
           .join("")}</g>`;
         if (p.sauce)
-          g += `<g fill="${p.sauce}" opacity=".85"><path d="M104 168c14-8 26 2 40-4s26 4 40-2 22 2 30-2c-6 12-22 18-38 16s-30 6-44 2-22 0-28-10z"/></g>`;
+          g += `<g stroke="${p.sauce}" stroke-width="9" stroke-linecap="round" fill="none" opacity=".9">
+            <path d="M108 170c12-8 22 2 34-4s22 2 34-4"/>
+            <path d="M126 192c10-6 20 0 30-4s18 0 24-4"/>
+          </g>`;
         g += `<g fill="${p.garnish}"><circle cx="120" cy="160" r="3"/><circle cx="170" cy="152" r="3"/><circle cx="196" cy="176" r="3"/><circle cx="146" cy="190" r="3"/></g>`;
         g += `<g fill="${p.accent}"><path d="M126 210c10-6 20-4 24 4-9 4-19 4-24-4z"/></g>`;
         break;
@@ -202,12 +205,13 @@
           <rect x="54" y="158" width="192" height="70" rx="24" fill="${shade(p.bowl, -0.22)}"/>`;
         g += `<g stroke="${shade(p.bowl, -0.4)}" stroke-width="6" opacity=".55">
           <path d="M62 176h176"/><path d="M62 198h176"/><path d="M62 220h176"/></g>`;
+        g += `<ellipse cx="150" cy="200" rx="74" ry="20" fill="${p.garnish}" opacity=".55"/>`;
         g += `<g>${[0, 1, 2]
           .map(
             (i) => `<g transform="rotate(${-16 + i * 14} ${96 + i * 45} ${180 + i * 4})">
-              <rect x="${68 + i * 45}" y="${164 + i * 4}" width="58" height="26" rx="12" fill="${p.main}"/>
-              <path d="M${74 + i * 45} ${176 + i * 4}h46" stroke="${shade(p.main, 0.45)}" stroke-width="4" opacity=".8"/>
-              <path d="M${74 + i * 45} ${183 + i * 4}h46" stroke="${shade(p.main, -0.2)}" stroke-width="3" opacity=".6"/>
+              <rect x="${62 + i * 47}" y="${160 + i * 4}" width="66" height="30" rx="13" fill="${p.main}"/>
+              <path d="M${68 + i * 47} ${172 + i * 4}h54" stroke="${shade(p.main, 0.5)}" stroke-width="5" opacity=".9"/>
+              <path d="M${68 + i * 47} ${181 + i * 4}h54" stroke="${shade(p.main, -0.25)}" stroke-width="3" opacity=".55"/>
             </g>`
           )
           .join("")}</g>`;
