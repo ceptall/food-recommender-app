@@ -977,3 +977,8 @@ footer.foot {
 .dish-mini .art { width: 104px; height: 104px; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-sm); background: #fff; }
 .dish-mini .art svg { width: 100%; height: 100%; display: block; }
 .dish-mini b { display: block; margin-top: 7px; font-size: 11.5px; letter-spacing: -0.03em; }
+
+/* hero tuning for dish circles */
+.hc.a { width: 40%; left: 5%; bottom: 16%; }
+.hc.b { width: 46%; top: 7%; }
+.hc.c { width: 34%; right: 5%; bottom: 22%; }
