@@ -982,3 +982,10 @@ footer.foot {
 .hc.a { width: 40%; left: 5%; bottom: 16%; }
 .hc.b { width: 46%; top: 7%; }
 .hc.c { width: 34%; right: 5%; bottom: 22%; }
+
+/* ---------- ceptall iframe embed (parent page sets the frame height) ---------- */
+html.ceptall-embed,
+html.ceptall-embed body {
+  min-height: 0 !important;
+  height: auto !important;
+}
