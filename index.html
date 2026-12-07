@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-title-key="html_title">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
   <!-- ceptall embed: report content height to the parent page so the iframe fits (no inner scroll) -->
   <script>
   (function () {
@@ -70,40 +70,43 @@
 <body>
   <main class="app">
     <header class="brand">
-      <span class="brand-mark"><span class="dot">🍚</span>오늘 뭐 먹지?</span>
-      <span class="brand-sub">MENU PICKER</span>
+      <span class="brand-mark"><span class="dot">🍚</span><span data-i18n="brand">오늘 뭐 먹지?</span></span>
+      <div class="brand-right">
+        <span class="brand-sub" data-i18n="brand_sub">MENU PICKER</span>
+        <div class="lang-slot" id="lang-slot"></div>
+      </div>
     </header>
 
     <!-- intro -->
     <section id="screen-intro" class="screen hidden">
-      <span class="pill">🍽️ 5문항 메뉴 추천</span>
-      <h1>오늘 뭐 먹지?<br /><em>딱 하나</em> 골라드릴게요</h1>
-      <p class="lead">인원, 매운맛, 지금 당기는 것만 골라주세요. 인기 메뉴 24가지 중에서 오늘 딱 맞는 한 끼를 찾아드려요.</p>
+      <span class="pill" data-i18n="pill">🍽️ 5문항 메뉴 추천</span>
+      <h1 data-i18n-html="hero_h1">오늘 뭐 먹지?<br /><em>딱 하나</em> 골라드릴게요</h1>
+      <p class="lead" data-i18n="lead">인원, 매운맛, 지금 당기는 것만 골라주세요. 인기 메뉴 24가지 중에서 오늘 딱 맞는 한 끼를 찾아드려요.</p>
 
       <div class="hero">
         <div class="hero-stage" id="hero-stage"></div>
-        <span class="hero-badge">인기 메뉴 24가지 · 칼로리까지</span>
+        <span class="hero-badge" data-i18n="hero_badge">인기 메뉴 24가지 · 칼로리까지</span>
       </div>
 
       <div class="stats">
-        <div class="stat"><b>5</b><span>질문</span></div>
-        <div class="stat"><b>30초</b><span>소요 시간</span></div>
-        <div class="stat"><b>24</b><span>추천 메뉴</span></div>
+        <div class="stat"><b data-i18n="stat_q_num">5</b><span data-i18n="stat_q">질문</span></div>
+        <div class="stat"><b data-i18n="stat_time_num">30초</b><span data-i18n="stat_time">소요 시간</span></div>
+        <div class="stat"><b data-i18n="stat_menu_num">24</b><span data-i18n="stat_menu">추천 메뉴</span></div>
       </div>
 
       <div style="margin-top:16px">
-        <button class="btn btn-primary" id="start-btn" type="button">메뉴 추천 받기 →</button>
+        <button class="btn btn-primary" id="start-btn" type="button" data-i18n="start_btn">메뉴 추천 받기 →</button>
       </div>
 
-      <div class="strip-title">요즘 많이 찾는 메뉴</div>
+      <div class="strip-title" data-i18n="strip_title">요즘 많이 찾는 메뉴</div>
       <div class="strip" id="strip"></div>
-      <p class="note">결과는 랜덤 요소가 섞여 있어요. 같은 답이어도 다른 메뉴가 나올 수 있어요.</p>
+      <p class="note" data-i18n="intro_note">결과는 랜덤 요소가 섞여 있어요. 같은 답이어도 다른 메뉴가 나올 수 있어요.</p>
     </section>
 
     <!-- quiz -->
     <section id="screen-quiz" class="screen hidden">
       <div class="quiz-top">
-        <button class="icon-btn" id="quiz-back" type="button" aria-label="이전 질문">
+        <button class="icon-btn" id="quiz-back" type="button" aria-label="이전 질문" data-i18n-attr="aria-label:aria_prev">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
         <div class="progress"><i id="quiz-progress"></i></div>
@@ -114,10 +117,10 @@
 
     <!-- result -->
     <section id="screen-result" class="screen hidden">
-      <div class="result-label">TODAY'S PICK</div>
+      <div class="result-label" data-i18n="result_kicker">TODAY'S PICK</div>
       <div class="dish-hero" id="result-art"></div>
       <div id="result-content"></div>
-      <footer class="foot">
+      <footer class="foot" data-i18n-html="foot_result">
         오늘 뭐 먹지? · 5문항 메뉴 추천<br />
         칼로리는 1인분 기준 대략적인 값이에요.
       </footer>
@@ -126,14 +129,14 @@
     <!-- all menus -->
     <section id="screen-grid" class="screen hidden">
       <div class="quiz-top">
-        <button class="icon-btn" id="grid-back" type="button" aria-label="뒤로">
+        <button class="icon-btn" id="grid-back" type="button" aria-label="뒤로" data-i18n-attr="aria-label:aria_back">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <div style="flex:1"><b style="font-size:15px;letter-spacing:-.03em">메뉴 24가지</b></div>
+        <div style="flex:1"><b style="font-size:15px;letter-spacing:-.03em" data-i18n="grid_title">메뉴 24가지</b></div>
       </div>
       <div class="filters" id="filters"></div>
       <div class="menu-grid" id="menu-grid"></div>
-      <footer class="foot">궁금한 메뉴를 누르면 상세 정보를 볼 수 있어요.</footer>
+      <footer class="foot" data-i18n="grid_foot">궁금한 메뉴를 누르면 상세 정보를 볼 수 있어요.</footer>
     </section>
     <!-- ===== ceptall (Concept all) cross-link footer ===== -->
   <style>
@@ -206,24 +209,26 @@
       <span class="cept-logo" aria-hidden="true">C</span>
       <span class="cept-brand-txt"><b>ceptall</b><i>Concept all · ceptall.co.kr</i></span>
     </a>
-    <p class="cept-line">오늘의 스타일부터 한 끼 메뉴, 운세와 심리 테스트까지. ceptall.co.kr에서 이어서 즐겨보세요.</p>
+    <p class="cept-line" data-i18n="cept_line">오늘의 스타일부터 한 끼 메뉴, 운세와 심리 테스트까지. ceptall.co.kr에서 이어서 즐겨보세요.</p>
     <div class="cept-cta">
-      <a class="cept-btn is-primary" href="https://ceptall.co.kr/" target="_top" rel="noopener">ceptall 홈 바로가기</a>
-      <a class="cept-btn" href="https://ceptall.co.kr/coupangbest/" target="_top" rel="noopener">오늘의 쿠팡 특가·베스트</a>
+      <a class="cept-btn is-primary" href="https://ceptall.co.kr/" target="_top" rel="noopener" data-i18n="cept_home">ceptall 홈 바로가기</a>
+      <a class="cept-btn" href="https://ceptall.co.kr/coupangbest/" target="_top" rel="noopener" data-i18n="cept_deal">오늘의 쿠팡 특가·베스트</a>
     </div>
     <nav class="cept-chips" aria-label="다른 테스트·운세·게임">
-        <a href="https://ceptall.co.kr/tarot-saju/" target="_top" rel="noopener">🔮 타로·사주</a>
-        <a href="https://ceptall.co.kr/ideal-type/" target="_top" rel="noopener">💘 이상형 도감</a>
-        <a href="https://ceptall.co.kr/mbti/" target="_top" rel="noopener">🧠 MBTI 테스트</a>
-        <a href="https://ceptall.co.kr/time-sense/" target="_top" rel="noopener">⏱ 시간 감각 게임</a>
+        <a href="https://ceptall.co.kr/tarot-saju/" target="_top" rel="noopener" data-i18n="chip_tarot">🔮 타로·사주</a>
+        <a href="https://ceptall.co.kr/ideal-type/" target="_top" rel="noopener" data-i18n="chip_ideal">💘 이상형 도감</a>
+        <a href="https://ceptall.co.kr/mbti/" target="_top" rel="noopener" data-i18n="chip_mbti">🧠 MBTI 테스트</a>
+        <a href="https://ceptall.co.kr/time-sense/" target="_top" rel="noopener" data-i18n="chip_time">⏱ 시간 감각 게임</a>
     </nav>
   </section>
   </main>
 
   <div class="toast" id="toast"></div>
 
-  <script src="assets/art.js?v=6"></script>
-  <script src="assets/data.js?v=6"></script>
-  <script src="assets/app.js?v=6"></script>
+  <script src="assets/i18n.js?v=8"></script>
+  <script src="assets/lang.js?v=8"></script>
+  <script src="assets/art.js?v=8"></script>
+  <script src="assets/data.js?v=8"></script>
+  <script src="assets/app.js?v=8"></script>
 </body>
 </html>

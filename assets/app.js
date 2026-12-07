@@ -7,6 +7,22 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const LETTERS = ["A", "B", "C", "D", "E"];
 
+  const I18N = window.CeptallI18N;
+  const T = (k, v) => I18N.t(k, v);
+
+  /* localized menu field (fallback: Korean source) */
+  function MF(m, field) {
+    const pack = (window.CEPTALL_MENUS || {})[I18N.get()];
+    const e = pack && pack[m.id];
+    if (e && e[field] !== undefined) return e[field];
+    return m[field];
+  }
+
+  function QL(key) {
+    const pack = (window.CEPTALL_QUESTIONS || {})[I18N.get()];
+    return (pack && pack[key]) || null;
+  }
+
   const state = { idx: 0, answers: {}, menu: null, alts: [], locked: false };
 
   /* ---------- art ---------- */
@@ -24,7 +40,7 @@
   async function copy(text) {
     try {
       await navigator.clipboard.writeText(text);
-      toast("링크를 복사했어요");
+      toast(T("toast_copied"));
     } catch (e) {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -34,9 +50,9 @@
       ta.select();
       try {
         document.execCommand("copy");
-        toast("링크를 복사했어요");
+        toast(T("toast_copied"));
       } catch (err) {
-        toast("복사가 안 돼요");
+        toast(T("toast_copy_fail"));
       }
       ta.remove();
     }
@@ -45,12 +61,19 @@
     return location.origin + location.pathname + "?menu=" + m.id;
   }
   function shareText(m) {
-    return `오늘의 메뉴는 「${m.name}」!\n${m.desc}\n\n칼로리 ${m.kcal}kcal · 사이드는 ${m.sides[0]}, 음료는 ${m.drink.split(" / ")[0]}`;
+    const drink = String(MF(m, "drink")).split(" / ")[0];
+    return T("share_text", {
+      name: MF(m, "name"),
+      desc: MF(m, "desc"),
+      kcal: m.kcal,
+      side: MF(m, "sides")[0],
+      drink: drink,
+    });
   }
   async function shareResult() {
     const m = state.menu;
     if (!m) return;
-    const data = { title: "오늘 뭐 먹지?", text: shareText(m), url: shareUrl(m) };
+    const data = { title: T("share_title"), text: shareText(m), url: shareUrl(m) };
     if (navigator.share) {
       try {
         await navigator.share(data);
@@ -72,6 +95,10 @@
     el.style.animation = "";
     window.scrollTo(0, 0);
   }
+  function currentScreen() {
+    const el = $$(".screen").find((s) => !s.classList.contains("hidden"));
+    return el ? el.id.replace("screen-", "") : "intro";
+  }
 
   /* ---------- intro ---------- */
   function renderHero() {
@@ -85,7 +112,7 @@
     $("#strip").innerHTML = picks
       .map((id) => {
         const m = MENUS.find((x) => x.id === id);
-        return `<div class="dish-mini"><div class="art">${artOf(m)}</div><b>${m.name}</b></div>`;
+        return `<div class="dish-mini"><div class="art">${artOf(m)}</div><b>${MF(m, "name")}</b></div>`;
       })
       .join("");
   }
@@ -93,19 +120,21 @@
   /* ---------- quiz ---------- */
   function renderQuiz() {
     const q = QUESTIONS[state.idx];
+    const lq = QL(q.key);
     $("#quiz-progress").style.width = Math.round(((state.idx + 0.4) / QUESTIONS.length) * 100) + "%";
     $("#quiz-count").textContent = `${state.idx + 1} / ${QUESTIONS.length}`;
     $("#quiz-back").disabled = state.idx === 0;
     $("#quiz-card").innerHTML = `
-      <div class="q-no">QUESTION ${String(state.idx + 1).padStart(2, "0")}</div>
-      <h2 class="q-title">${q.q}</h2>
+      <div class="q-no">${T("q_label", { n: String(state.idx + 1).padStart(2, "0") })}</div>
+      <h2 class="q-title">${lq ? lq.q : q.q}</h2>
       <div class="opts">
         ${q.a
-          .map(
-            (op, i) => `<button class="opt" data-i="${i}" type="button">
-              <span class="k">${op.e || LETTERS[i]}</span><span>${op.t}</span>
-            </button>`
-          )
+          .map((op, i) => {
+            const label = lq && lq.a[i] !== undefined ? lq.a[i] : op.t;
+            return `<button class="opt" data-i="${i}" type="button">
+              <span class="k">${op.e || LETTERS[i]}</span><span>${label}</span>
+            </button>`;
+          })
           .join("")}
       </div>`;
     $$("#quiz-card .opt").forEach((b) => b.addEventListener("click", () => choose(+b.dataset.i, b)));
@@ -154,14 +183,14 @@
     }
     state.menu = first;
     state.alts = alts;
-    history.replaceState(null, "", "?menu=" + first.id);
+    history.replaceState(null, "", I18N.queryVars({ menu: first.id }));
     renderResult();
     show("result");
   }
 
   /* ---------- result ---------- */
   function mapLinks(m) {
-    const q = encodeURIComponent(m.name + " 맛집");
+    const q = encodeURIComponent(T("map_q", { name: MF(m, "name") }));
     return {
       naver: `https://map.naver.com/p/search/${q}`,
       kakao: `https://map.kakao.com/?q=${q}`,
@@ -172,49 +201,50 @@
     const m = state.menu;
     if (!m) return;
     const links = mapLinks(m);
+    const sides = MF(m, "sides");
     $("#result-art").innerHTML = artOf(m) + `<span class="dish-emoji">${m.emoji}</span>`;
     $("#result-content").innerHTML = `
-      <div class="result-label" style="margin-top:18px">오늘의 메뉴</div>
-      <h2 class="result-name">${m.name}</h2>
-      <p class="result-tag">${m.desc}</p>
+      <div class="result-label" style="margin-top:18px">${T("result_menu")}</div>
+      <h2 class="result-name">${MF(m, "name")}</h2>
+      <p class="result-tag">${MF(m, "desc")}</p>
       <div class="meta-row">
         <span class="meta">🔥 ${m.kcal} kcal</span>
-        <span class="meta">${m.spicy === 0 ? "🥛 순한맛" : m.spicy === 1 ? "🌶️ 살짝 매콤" : m.spicy === 2 ? "🌶️🌶️ 매콤" : "🌶️🌶️🌶️ 매운맛"}</span>
-        <span class="meta">${"💰".repeat(m.price)} ${m.price === 1 ? "1만원 이하" : m.price === 2 ? "1~2만원" : "2만원 이상"}</span>
+        <span class="meta">${T("spicy_" + m.spicy)}</span>
+        <span class="meta">${"💰".repeat(m.price)} ${T("price_" + m.price)}</span>
       </div>
 
       <div class="card">
-        <h3><span class="ico">🍟</span>찰떡 사이드 & 음료</h3>
+        <h3><span class="ico">🍟</span>${T("card_side")}</h3>
         <ul class="list">
-          <li><span class="n">+</span><div><b>${m.sides[0]}</b></div></li>
-          <li><span class="n">+</span><div><b>${m.sides[1]}</b></div></li>
-          <li><span class="n">🥤</span><div><b>${m.drink}</b></div></li>
+          <li><span class="n">+</span><div><b>${sides[0]}</b></div></li>
+          <li><span class="n">+</span><div><b>${sides[1]}</b></div></li>
+          <li><span class="n">🥤</span><div><b>${MF(m, "drink")}</b></div></li>
         </ul>
       </div>
 
       <div class="card">
-        <h3><span class="ico">💡</span>이렇게 먹으면 더 맛있어요</h3>
-        <p>${m.tip}</p>
+        <h3><span class="ico">💡</span>${T("card_tip")}</h3>
+        <p>${MF(m, "tip")}</p>
       </div>
 
       <div class="card">
-        <h3><span class="ico">📍</span>주변 맛집 찾기</h3>
-        <p style="font-size:12.5px;color:var(--muted)">내 위치 기준으로 「${m.name}」 맛집을 바로 검색해요.</p>
+        <h3><span class="ico">📍</span>${T("card_map")}</h3>
+        <p style="font-size:12.5px;color:var(--muted)">${T("map_note", { name: MF(m, "name") })}</p>
         <div class="map-row">
-          <a class="map-btn naver" href="${links.naver}" target="_blank" rel="noopener">🟢 네이버 지도</a>
-          <a class="map-btn kakao" href="${links.kakao}" target="_blank" rel="noopener">🟡 카카오맵</a>
+          <a class="map-btn naver" href="${links.naver}" target="_blank" rel="noopener">${T("map_naver")}</a>
+          <a class="map-btn kakao" href="${links.kakao}" target="_blank" rel="noopener">${T("map_kakao")}</a>
         </div>
       </div>
 
       <div class="card">
-        <h3><span class="ico">🔀</span>이런 메뉴도 어때요?</h3>
+        <h3><span class="ico">🔀</span>${T("card_alt")}</h3>
         <div class="alt-row">
           ${state.alts
             .map(
               (x) => `<button class="alt" data-id="${x.id}" type="button">
                 <div class="art">${artOf(x)}</div>
-                <div><b>${x.name}</b><span>${x.kcal}kcal · ${x.spicy === 0 ? "순한맛" : x.spicy >= 2 ? "매콤" : "보통"}</span></div>
-                <em>보기 →</em>
+                <div><b>${MF(x, "name")}</b><span>${x.kcal}kcal · ${T(x.spicy === 0 ? "alt_spicy_0" : x.spicy >= 2 ? "alt_spicy_2" : "alt_spicy_1")}</span></div>
+                <em>${T("alt_see")}</em>
               </button>`
             )
             .join("")}
@@ -222,14 +252,14 @@
       </div>
 
       <div class="share">
-        <p>오늘의 메뉴를 친구에게 자랑해보세요</p>
+        <p>${T("share_prompt")}</p>
         <div class="btn-row">
-          <button class="btn btn-primary" id="share-btn" type="button">결과 공유하기</button>
-          <button class="btn btn-soft" id="copy-btn" type="button">링크 복사</button>
+          <button class="btn btn-primary" id="share-btn" type="button">${T("share_btn")}</button>
+          <button class="btn btn-soft" id="copy-btn" type="button">${T("copy_btn")}</button>
         </div>
         <div class="btn-row" style="margin-top:8px">
-          <button class="btn btn-ghost" id="again-btn" type="button">다시 뽑기</button>
-          <button class="btn btn-ghost" id="grid-btn" type="button">메뉴 전체 보기</button>
+          <button class="btn btn-ghost" id="again-btn" type="button">${T("again_btn")}</button>
+          <button class="btn btn-ghost" id="grid-btn" type="button">${T("grid_btn")}</button>
         </div>
       </div>
     `;
@@ -241,7 +271,7 @@
       b.addEventListener("click", () => {
         const x = MENUS.find((y) => y.id === b.dataset.id);
         state.menu = x;
-        history.replaceState(null, "", "?menu=" + x.id);
+        history.replaceState(null, "", I18N.queryVars({ menu: x.id }));
         renderResult();
         window.scrollTo(0, 0);
       })
@@ -250,12 +280,12 @@
 
   /* ---------- grid ---------- */
   const FILTERS = [
-    { k: "all", l: "전체" },
-    { k: "soup", l: "국물" },
-    { k: "noodle", l: "면" },
-    { k: "rice", l: "밥" },
-    { k: "meat", l: "고기" },
-    { k: "light", l: "가볍게" },
+    { k: "all", l: "f_all" },
+    { k: "soup", l: "f_soup" },
+    { k: "noodle", l: "f_noodle" },
+    { k: "rice", l: "f_rice" },
+    { k: "meat", l: "f_meat" },
+    { k: "light", l: "f_light" },
   ];
   let curFilter = "all";
 
@@ -266,7 +296,7 @@
   }
   function renderFilters() {
     $("#filters").innerHTML = FILTERS.map(
-      (f) => `<button class="fbtn ${f.k === curFilter ? "on" : ""}" data-k="${f.k}" type="button">${f.l}</button>`
+      (f) => `<button class="fbtn ${f.k === curFilter ? "on" : ""}" data-k="${f.k}" type="button">${T(f.l)}</button>`
     ).join("");
     $$("#filters .fbtn").forEach((b) =>
       b.addEventListener("click", () => {
@@ -282,7 +312,7 @@
       .map(
         (m) => `<button class="menu-card" data-id="${m.id}" type="button">
           ${artOf(m)}
-          <div class="cap"><b>${m.name}</b><span>${m.kcal}kcal · ${m.emoji}</span></div>
+          <div class="cap"><b>${MF(m, "name")}</b><span>${m.kcal}kcal · ${m.emoji}</span></div>
         </button>`
       )
       .join("");
@@ -291,7 +321,7 @@
         state.menu = MENUS.find((x) => x.id === b.dataset.id);
         const others = MENUS.filter((x) => x.id !== state.menu.id).slice(0, 2);
         state.alts = others;
-        history.replaceState(null, "", "?menu=" + state.menu.id);
+        history.replaceState(null, "", I18N.queryVars({ menu: state.menu.id }));
         renderResult();
         show("result");
       })
@@ -303,7 +333,7 @@
     state.idx = 0;
     state.answers = {};
     state.menu = null;
-    history.replaceState(null, "", location.pathname);
+    history.replaceState(null, "", I18N.queryVars({ menu: null }));
     show("quiz");
     renderQuiz();
   }
@@ -320,7 +350,21 @@
     return true;
   }
 
+  function rerender() {
+    renderHero();
+    renderStrip();
+    const s = currentScreen();
+    if (s === "quiz") renderQuiz();
+    else if (s === "result") renderResult();
+    else if (s === "grid") {
+      renderFilters();
+      renderGrid();
+    }
+  }
+
   function boot() {
+    I18N.init({ mount: "#lang-slot" });
+    I18N.onChange(rerender);
     renderHero();
     renderStrip();
     $("#start-btn").addEventListener("click", start);
