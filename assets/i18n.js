@@ -45,15 +45,18 @@ window.CeptallI18N = (function () {
     return null;
   }
 
+  /* Always return an object: { lang, persist? }. Returning a bare string here
+     left init() with current === undefined, so dict() fell back to Korean,
+     <html lang> became "undefined" and data lookups by I18N.get() missed. */
   function detect() {
     var q = fromQuery();
     if (q) return { lang: q, persist: true };
     var s = fromStore();
-    if (s) return s;
+    if (s) return { lang: s };
     var b = fromBrowser();
-    if (b) return b;
+    if (b) return { lang: b };
     /* Korean is not the fallback: anything unsupported is shown in English */
-    return FALLBACK;
+    return { lang: FALLBACK };
   }
 
   function dict() { return dicts[current] || dicts.ko || {}; }
@@ -185,7 +188,7 @@ window.CeptallI18N = (function () {
     opts = opts || {};
     dicts = window.CEPTALL_STRINGS || {};
     var d = detect();
-    current = d.lang;
+    current = (d && d.lang) || FALLBACK;
     if (d.persist) { try { localStorage.setItem(STORE_KEY, current); } catch (e) { /* ignore */ } }
     apply();
     if (opts.mount) mount(opts.mount);
