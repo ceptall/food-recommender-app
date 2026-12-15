@@ -25,6 +25,41 @@
 
   const state = { idx: 0, answers: {}, menu: null, alts: [], locked: false };
 
+  /* ---------- ceptall 분석: 앱 전환 이벤트 ---------- */
+  // ceptall.co.kr 페이지 안 iframe으로 떠 있을 때만 부모 트래커로 보낸다.
+  // 부모 tracker.js는 origin이 https://ceptall.github.io 인 type:'ceptall-track' 만 받는다.
+  const TRACK_PARENT_ORIGIN = "https://ceptall.co.kr";
+  const TRACK_DONE_PREFIX = "ceptall_tc_food_";
+  const trackedOnce = {};
+
+  function caTrack(kind, label) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(
+          {
+            type: "ceptall-track",
+            target_type: kind,
+            target: "food-recommender-app",
+            label: String(label || "").slice(0, 80),
+          },
+          TRACK_PARENT_ORIGIN
+        );
+      }
+    } catch (e) {}
+  }
+
+  // 결과 화면 도달(app_complete) — 경로(quiz/grid/link)별로 세션당 1회만 발신.
+  function trackComplete(route) {
+    const key = TRACK_DONE_PREFIX + route;
+    if (trackedOnce[key]) return;
+    trackedOnce[key] = true;
+    try {
+      if (sessionStorage.getItem(key)) return;
+    } catch (e) { /* storage 차단: 메모리 가드만 사용 */ }
+    try { sessionStorage.setItem(key, "1"); } catch (e) {}
+    caTrack("app_complete", (state.menu ? state.menu.id : "") + "/" + route);
+  }
+
   /* ---------- art ---------- */
   const artOf = (m) => FoodArt.foodArt(m.kind, m.art);
   const artCrop = (m) => FoodArt.foodArt(m.kind, m.art, true);
@@ -186,6 +221,7 @@
     history.replaceState(null, "", I18N.queryVars({ menu: first.id }));
     renderResult();
     show("result");
+    trackComplete("quiz");
   }
 
   /* ---------- result ---------- */
@@ -324,6 +360,7 @@
         history.replaceState(null, "", I18N.queryVars({ menu: state.menu.id }));
         renderResult();
         show("result");
+        trackComplete("grid");
       })
     );
   }
@@ -347,6 +384,7 @@
     if (state.alts.length < 2) state.alts = MENUS.filter((x) => x.id !== id).slice(0, 2);
     renderResult();
     show("result");
+    trackComplete("link");
     return true;
   }
 
